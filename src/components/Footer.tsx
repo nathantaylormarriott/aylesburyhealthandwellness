@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import site from '../../seo/site.json';
@@ -6,41 +5,12 @@ import { useHomeSectionNav } from '../hooks/useHomeSectionNav';
 import Container from './Container';
 import Reveal from './Reveal';
 
-function FooterWordmarkLine({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    const parent = el?.parentElement;
-    if (!el || !parent) return;
-
-    const fit = () => {
-      el.style.fontSize = '100px';
-      const available = parent.clientWidth;
-      const natural = el.scrollWidth;
-      if (!available || !natural) return;
-      el.style.fontSize = `${(available / natural) * 100}px`;
-    };
-
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(parent);
-    return () => observer.disconnect();
-  }, [text]);
-
-  return (
-    <p ref={ref} className="footer-wordmark-line">
-      {text}
-    </p>
-  );
-}
-
 export default function Footer() {
   const goToHomeSection = useHomeSectionNav();
 
   return (
     <footer className="site-footer-reveal text-[#FFFAF1]">
-      <Container className="relative z-[1] pt-12 pb-0">
+      <Container className="relative z-[1] py-12">
         <div className="mb-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
           <Reveal className="lg:max-w-xs lg:shrink-0">
           <div>
@@ -152,10 +122,6 @@ export default function Footer() {
           </div>
           </Reveal>
           </div>
-        </div>
-
-        <div className="footer-wordmark-slot hidden md:block" aria-hidden>
-          <FooterWordmarkLine text="AYLESBURY HEALTH & WELLNESS" />
         </div>
       </Container>
     </footer>

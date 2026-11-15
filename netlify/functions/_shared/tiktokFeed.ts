@@ -10,6 +10,7 @@ export type TikTokVideo = {
 };
 
 const TIKTOK_USERNAME = "aylesbury.health.w";
+const HIDDEN_VIDEO_IDS = new Set(["7691237208153427222"]);
 const TIKTOK_PROFILE_URL = `https://www.tiktok.com/@${TIKTOK_USERNAME}?lang=en-GB`;
 const TIKTOK_EMBED_URL = `https://www.tiktok.com/embed/@${TIKTOK_USERNAME}`;
 
@@ -112,7 +113,7 @@ const parseRssXml = (xml: string): TikTokVideo[] => {
     });
   }
 
-  return videos.slice(0, 12);
+  return videos.slice(0, 13);
 };
 
 const videoChunkForId = (html: string, id: string) => {
@@ -128,9 +129,9 @@ const fetchFromCreatorEmbed = async (): Promise<TikTokVideo[]> => {
 
   const html = await response.text();
   const fromState = parseEmbedFrontityState(html);
-  if (fromState.length > 0) return fromState.slice(0, 12);
+  if (fromState.length > 0) return fromState.slice(0, 13);
 
-  const ids = [...new Set([...html.matchAll(/video\/(\d{19})/g)].map((match) => match[1]))].slice(0, 12);
+  const ids = [...new Set([...html.matchAll(/video\/(\d{19})/g)].map((match) => match[1]))].slice(0, 13);
   if (ids.length === 0) return [];
 
   return ids.map((id) => {
@@ -172,7 +173,7 @@ const scrapeProfileVideos = async (): Promise<TikTokVideo[]> => {
     });
   }
 
-  if (videos.length > 0) return videos.slice(0, 12);
+  if (videos.length > 0) return videos.slice(0, 13);
 
   for (const match of html.matchAll(/"id":"(\d{19})"/g)) {
     const id = match[1];
@@ -185,7 +186,7 @@ const scrapeProfileVideos = async (): Promise<TikTokVideo[]> => {
     });
   }
 
-  return videos.slice(0, 12);
+  return videos.slice(0, 13);
 };
 
 const tryRssUrl = async (url: string): Promise<TikTokVideo[]> => {
@@ -198,9 +199,12 @@ const tryRssUrl = async (url: string): Promise<TikTokVideo[]> => {
   return parseRssXml(text);
 };
 
+const withoutHiddenVideos = (videos: TikTokVideo[]) =>
+  videos.filter((video) => !HIDDEN_VIDEO_IDS.has(video.id)).slice(0, 12);
+
 export async function getTikTokVideos(rssFeedUrl?: string): Promise<TikTokVideo[]> {
   const fromEmbed = await fetchFromCreatorEmbed();
-  if (fromEmbed.length > 0) return fromEmbed.slice(0, 12);
+  if (fromEmbed.length > 0) return withoutHiddenVideos(fromEmbed);
 
   const candidates = [
     rssFeedUrl,
@@ -209,8 +213,8 @@ export async function getTikTokVideos(rssFeedUrl?: string): Promise<TikTokVideo[
 
   for (const url of candidates) {
     const fromRss = await tryRssUrl(url);
-    if (fromRss.length > 0) return fromRss.slice(0, 12);
+    if (fromRss.length > 0) return withoutHiddenVideos(fromRss);
   }
 
-  return (await scrapeProfileVideos()).slice(0, 12);
+  return withoutHiddenVideos(await scrapeProfileVideos());
 }

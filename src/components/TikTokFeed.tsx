@@ -5,6 +5,7 @@ import ClinicNewsSignup from './ClinicNewsSignup';
 import Reveal from './Reveal';
 
 export const TIKTOK_PROFILE_URL = 'https://www.tiktok.com/@aylesbury.health.w';
+const HIDDEN_VIDEO_IDS = new Set(['7691237208153427222']);
 const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/aylesburyhealthandwellness/';
 const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/701577316368186';
 
@@ -116,7 +117,9 @@ export default function TikTokFeed() {
           const response = await fetch(url);
           if (!response.ok) continue;
           const data = (await response.json()) as FeedResponse;
-          const next = (data.videos ?? []).slice(0, 12);
+          const next = (data.videos ?? [])
+            .filter((video) => !HIDDEN_VIDEO_IDS.has(video.id) && ![...HIDDEN_VIDEO_IDS].some((id) => video.url?.includes(id) || video.playUrl?.includes(id)))
+            .slice(0, 12);
           if (next.length > 0) return next;
         } catch {
           // try the next source

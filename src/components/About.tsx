@@ -208,10 +208,10 @@ export default function About() {
             className="relative h-full w-full overflow-hidden rounded-3xl border border-[#83896D]/15"
           >
             <img
-              src="/images/clinic/anitta-stollery-portrait.webp"
+              src="/images/clinic/anita-stollery-portrait.jpg"
               alt="Anita Stollery, Founder of Aylesbury Health and Wellness"
-              width={1075}
-              height={1344}
+              width={1145}
+              height={1374}
               data-about-parallax
               className="about-parallax-photo object-[center_18%]"
               loading="eager"

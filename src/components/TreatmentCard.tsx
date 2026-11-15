@@ -1,3 +1,5 @@
+import { ArrowRight } from 'lucide-react';
+
 const imageFadeStyle = {
   background: [
     'linear-gradient(to top,',
@@ -47,7 +49,7 @@ export default function TreatmentCard({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Learn more about ${title} — book on Fresha`}
+      aria-label={`View all treatments for ${title} — book on Fresha`}
       className="group flex h-full min-h-0 flex-col overflow-hidden rounded-3xl bg-[#FFFAF1] shadow-[0_18px_40px_-28px_rgba(20,24,22,0.55)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgba(20,24,22,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A6252]"
     >
       <div
@@ -90,9 +92,10 @@ export default function TreatmentCard({
 
         <div className="mt-auto flex justify-end pt-3">
           <span
-            className="rounded-full bg-[#313C38] px-3 py-1.5 text-[11px] font-medium text-white transition-all group-hover:bg-[#4a574f] group-hover:shadow-lg sm:px-3.5 sm:py-2 sm:text-xs"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#313C38] px-3 py-1.5 text-[11px] font-medium text-white transition-all group-hover:bg-[#4a574f] group-hover:shadow-lg sm:px-3.5 sm:py-2 sm:text-xs"
           >
-            Learn more
+            View all treatments
+            <ArrowRight className="h-3.5 w-3.5 animate-arrow-nudge" aria-hidden />
           </span>
         </div>
       </div>
