@@ -275,9 +275,8 @@ export default function About() {
             <div className="mt-4 sm:mt-5">
               <h3 className="text-base font-semibold leading-snug sm:text-xl md:text-2xl">Opening Times</h3>
               <div className="mt-1.5 space-y-0.5 text-sm leading-snug text-[#FFFAF1]/92 sm:mt-2 sm:text-base sm:leading-relaxed md:text-lg">
-                <p>Mon - Thurs: 09:00 - 19:00</p>
-                <p>Fri & Sat: 09:00 - 20:00</p>
-                <p>Sun: 10:00 - 17:00</p>
+                <p>Mon–Sat: 9am–8pm</p>
+                <p>Sun: 10am–5pm</p>
               </div>
             </div>
           </article>

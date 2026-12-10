@@ -149,7 +149,7 @@ Clinic in Bierton, Aylesbury, Buckinghamshire (HP22). Registered practitioners o
 - Phone: ${site.phoneDisplay.join(', ')}
 - Address: ${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}
 - Areas: ${site.areas.join(', ')}
-- Hours: Mon–Thu 09:00–19:00, Fri–Sat 09:00–20:00, Sun 10:00–17:00
+- Hours: Mon–Sat 9am–8pm, Sun 10am–5pm
 
 ${services}
 ## Questions

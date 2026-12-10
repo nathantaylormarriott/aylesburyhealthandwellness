@@ -253,7 +253,7 @@ export default function Contact() {
                   <div className="min-w-0 text-left">
                     <h3 className="text-lg font-semibold leading-snug md:text-xl">Location</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#FFFAF1]/92 md:text-base">
-                      The Old Chapel, 185b Aylesbury Rd
+                      The Old Chapel, 185a Aylesbury Rd
                       <br />
                       Bierton, Aylesbury HP22 5DW
                     </p>

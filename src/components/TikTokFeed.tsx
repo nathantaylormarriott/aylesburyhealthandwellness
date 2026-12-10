@@ -7,7 +7,7 @@ import Reveal from './Reveal';
 export const TIKTOK_PROFILE_URL = 'https://www.tiktok.com/@aylesbury.health.w';
 const HIDDEN_VIDEO_IDS = new Set(['7691237208153427222']);
 const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/aylesburyhealthandwellness/';
-const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/701577316368186';
+const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/profile.php?id=61577373414242';
 
 const socialButtonClass =
   'inline-flex items-center justify-center gap-2 rounded-full bg-[#313C38] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#4a574f] sm:px-6';

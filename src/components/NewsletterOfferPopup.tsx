@@ -1,6 +1,32 @@
 import { FormEvent, useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Facebook, Instagram, X } from 'lucide-react';
 import { subscribeNewsletter } from '../lib/newsletterSubscribe';
+
+const SOCIALS = [
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/aylesburyhealthandwellness/',
+    icon: Instagram,
+  },
+  {
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@aylesbury.health.w',
+    icon: null,
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61577373414242',
+    icon: Facebook,
+  },
+] as const;
+
+function TikTokMark() {
+  return (
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </svg>
+  );
+}
 
 const POPUP_DELAY_MS = 10_000;
 const SESSION_KEY = 'ahw-newsletter-offer-popup';
@@ -106,8 +132,25 @@ export default function NewsletterOfferPopup() {
             Sign up for 10% off your first visit
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#FFFAF1]/92 sm:text-base">
-            Join our newsletter for clinic news, seasonal treatments, and your welcome discount.
+            Join our newsletter for clinic news, seasonal treatments, and your welcome discount. Follow us for clinic life and offers too.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {SOCIALS.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FFFAF1]/35 bg-[#FFFAF1]/10 px-3 py-1.5 text-xs font-medium text-[#FFFAF1] transition hover:bg-[#FFFAF1]/20"
+                >
+                  {Icon ? <Icon className="h-4 w-4" strokeWidth={2} aria-hidden /> : <TikTokMark />}
+                  {social.label}
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-3 px-6 pb-6 pt-4 sm:px-7 sm:pb-7">

@@ -8,7 +8,7 @@
   "phoneDisplay": ["07379 987766", "01296 926045"],
   "bookingUrl": "https://www.fresha.com/book-now/aylesbury-health-and-wellness-limited-y3lpx75w/services?lid=2792378&share=true&pId=2700687",
   "address": {
-    "street": "The Old Chapel, 185b Aylesbury Rd",
+    "street": "The Old Chapel, 185a Aylesbury Rd",
     "locality": "Bierton",
     "region": "Buckinghamshire",
     "postalCode": "HP22 5DW",
@@ -28,13 +28,13 @@
     "Tring"
   ],
   "hours": [
-    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "19:00" },
-    { "days": ["Friday", "Saturday"], "opens": "09:00", "closes": "20:00" },
+    { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "20:00" },
     { "days": ["Sunday"], "opens": "10:00", "closes": "17:00" }
   ],
   "sameAs": [
     "https://www.instagram.com/aylesburyhealthandwellness/",
-    "https://www.tiktok.com/@ayleshealthandwellness"
+    "https://www.tiktok.com/@ayleshealthandwellness",
+    "https://www.facebook.com/profile.php?id=61577373414242"
   ],
   "services": [
     {
@@ -146,7 +146,7 @@
   "faqs": [
     {
       "q": "Where is Aylesbury Health and Wellness?",
-      "a": "We are at The Old Chapel, 185b Aylesbury Road, Bierton, Aylesbury, Buckinghamshire, HP22 5DW. Free parking is available on site. The clinic is a short drive from Aylesbury town centre."
+      "a": "We are at The Old Chapel, 185a Aylesbury Road, Bierton, Aylesbury, Buckinghamshire, HP22 5DW. Free parking is available on site. The clinic is a short drive from Aylesbury town centre."
     },
     {
       "q": "Which areas do you serve?",
@@ -166,7 +166,7 @@
     },
     {
       "q": "What are your opening hours?",
-      "a": "Monday to Thursday 09:00–19:00, Friday and Saturday 09:00–20:00, Sunday 10:00–17:00."
+      "a": "Monday to Saturday 9am–8pm, Sunday 10am–5pm."
     },
     {
       "q": "How do I book an appointment?",
